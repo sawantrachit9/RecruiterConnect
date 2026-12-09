@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecruiterConnect | Job Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-mark">R</span>
+            <span>Recruiter<span class="accent">Connect</span></span>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <button class="nav-item active" data-view="dashboard">
+            ▦ <span>Overview</span>
+        </button>
+
+        <button class="nav-item" data-view="analyzer">
+            ⌕ <span>Job analyzer</span>
+        </button>
+
+        <button class="nav-item" data-view="recruiters">
+            ♙ <span>Recruiters</span>
+        </button>
+
+        <button class="nav-item" data-view="drafts">
+            ✉ <span>Email drafts</span>
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="online-dot"></div>
+            <span>Local workspace</span>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">RECRUITMENT INTELLIGENCE</p>
+                <h1 id="page-title">Overview</h1>
+            </div>
+
+            <div class="top-actions">
+                <span class="system-status">
+                    <i></i> System operational
+                </span>
+                <span class="avatar">RC</span>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="view-dashboard" class="view">
+
+            <div class="welcome panel">
+                <div>
+                    <p class="eyebrow light">YOUR WORKSPACE</p>
+                    <h2>Find the right opportunities.</h2>
+
+                    <p>
+                        Analyze supplied job posts, organize recruiter
+                        contacts and prepare outreach drafts.
+                    </p>
+
+                    <button class="primary" data-go="analyzer">
+                        Analyze a job post <b>→</b>
+                    </button>
+                </div>
+
+                <div class="welcome-orb">RC</div>
+            </div>
+
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">▤</div>
+                    <p>Posts analyzed</p>
+                    <strong id="stat-posts">0</strong>
+                    <small>Saved matching posts</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">♙</div>
+                    <p>Recruiters saved</p>
+                    <strong id="stat-recruiters">0</strong>
+                    <small>Contact records</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">✉</div>
+                    <p>Email drafts</p>
+                    <strong id="stat-drafts">0</strong>
+                    <small>Awaiting your review</small>
+                </article>
+
+            </div>
+
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">GET STARTED</p>
+                    <h2>Workspace tools</h2>
+                </div>
+            </div>
+
+
+            <div class="tool-grid">
+
+                <button class="tool-card" data-go="analyzer">
+                    <span class="tool-symbol purple">⌕</span>
+                    <b>Analyze job posts</b>
+                    <small>Match keywords, location and recency.</small>
+                    <span class="tool-arrow">Open tool →</span>
+                </button>
+
+                <button class="tool-card" data-go="recruiters">
+                    <span class="tool-symbol blue">♙</span>
+                    <b>Manage recruiters</b>
+                    <small>Keep contact details in one place.</small>
+                    <span class="tool-arrow">Open tool →</span>
+                </button>
+
+                <button class="tool-card" data-go="drafts">
+                    <span class="tool-symbol green">✉</span>
+                    <b>Prepare email drafts</b>
+                    <small>Create messages for manual review.</small>
+                    <span class="tool-arrow">Open tool →</span>
+                </button>
+
+            </div>
+        </section>
+
+
+
+        <!-- JOB ANALYZER -->
+        <section id="view-analyzer" class="view hidden">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">POST PROCESSING</p>
+                    <h2>Job post analyzer</h2>
+
+                    <p class="muted">
+                        Paste a post you are permitted to use.
+                        The analyzer checks location, recency and keywords.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="panel form-panel">
+
+                <label for="post-text">Job post content</label>
+
+                <textarea
+                    id="post-text"
+                    rows="7"
+                    placeholder="Paste job description or post text here..."
+                ></textarea>
+
+
+                <div class="form-row">
+
+                    <div class="field">
+                        <label for="post-country">Country</label>
+
+                        <select id="post-country">
+                            <option value="USA">United States</option>
+                            <option value="India">India</option>
+                            <option value="Canada">Canada</option>
+                        </select>
+                    </div>
+
+
+                    <div class="field">
+                        <label for="post-date">Post date and time</label>
+
+                        <input
+                            id="post-date"
+                            type="datetime-local"
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="field">
+                    <label for="post-url">Source URL (optional)</label>
+
+                    <input
+                        id="post-url"
+                        type="url"
+                        placeholder="https://..."
+                    >
+                </div>
+
+
+                <div class="form-footer">
+                    <span class="muted tiny">
+                        Keywords: Java Developer · C2C · Bench ·
+                        Sales · W2 · Full-Time · Hotlist
+                    </span>
+
+                    <button class="primary" id="analyze-button">
+                        Analyze post →
+                    </button>
+                </div>
+
+
+                <p class="notice">
+                    This tool analyzes text you provide.
+                    It does not log in to LinkedIn or collect data
+                    from LinkedIn automatically.
+                </p>
+
+            </div>
+
+
+            <div
+                id="analysis-result"
+                class="panel result-panel hidden"
+                aria-live="polite"
+            ></div>
+
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">HISTORY</p>
+                    <h2>Matching posts</h2>
+                </div>
+
+                <a class="text-link" href="/api/export.csv">
+                    ↓ Export CSV
+                </a>
+            </div>
+
+
+            <div id="posts-list" class="panel table-wrap">
+                <p class="muted">No matching posts saved yet.</p>
+            </div>
+
+        </section>
+
+
+
+        <!-- RECRUITER DIRECTORY -->
+        <section id="view-recruiters" class="view hidden">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">CONTACT DIRECTORY</p>
+                    <h2>Recruiters</h2>
+
+                    <p class="muted">
+                        Save contact details that were shared with you
+                        or published for professional contact.
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- ADD RECRUITER FORM -->
+            <form id="recruiter-form" class="panel form-panel">
+
+                <div class="form-row">
+
+                    <div class="field">
+                        <label for="recruiter-name">Name</label>
+
+                        <input
+                            id="recruiter-name"
+                            placeholder="Recruiter name"
+                        >
+                    </div>
+
+
+                    <div class="field">
+                        <label for="recruiter-email">Email *</label>
+
+                        <input
+                            id="recruiter-email"
+                            type="email"
+                            required
+                            placeholder="name@company.com"
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="field">
+                        <label for="recruiter-company">Company</label>
+
+                        <input
+                            id="recruiter-company"
+                            placeholder="Company name"
+                        >
+                    </div>
+
+
+                    <div class="field">
+                        <label for="recruiter-notes">Notes</label>
+
+                        <input
+                            id="recruiter-notes"
+                            placeholder="Role, source or context"
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="form-footer">
+                    <span></span>
+
+                    <button class="primary" type="submit">
+                        + Save recruiter
+                    </button>
+                </div>
+
+            </form>
+
+
+            <!-- RECRUITER SEARCH -->
+            <div class="panel form-panel">
+
+                <div class="field">
+                    <label for="recruiter-search">
+                        Search recruiters
+                    </label>
+
+                    <input
+                        type="search"
+                        id="recruiter-search"
+                        placeholder="Search by name, email or company..."
+                        autocomplete="off"
+                    >
+                </div>
+
+            </div>
+
+
+            <!-- RECRUITER TABLE -->
+            <div
+                id="recruiters-list"
+                class="panel table-wrap"
+            ></div>
+
+        </section>
+
+
+
+        <!-- EMAIL DRAFTS -->
+        <section id="view-drafts" class="view hidden">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">OUTREACH WORKSPACE</p>
+                    <h2>Email drafts</h2>
+
+                    <p class="muted">
+                        Create a draft, review it, then copy it
+                        into your email client yourself.
+                    </p>
+                </div>
+            </div>
+
+
+            <form id="draft-form" class="panel form-panel">
+
+                <div class="field">
+                    <label for="draft-email">Recipient email</label>
+
+                    <input
+                        id="draft-email"
+                        type="email"
+                        required
+                        placeholder="recruiter@company.com"
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="draft-subject">Subject</label>
+
+                    <input
+                        id="draft-subject"
+                        required
+                        value="Java Developer Opportunity – C2C"
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="draft-body">Message</label>
+
+                    <textarea
+                        id="draft-body"
+                        rows="7"
+                        required
+                    >Hello,
+
+I came across your post regarding the Java Developer opportunity. I would appreciate the opportunity to learn more about the role and its requirements.
+
+Thank you for your time.
+
+Regards,
+[Your Name]</textarea>
+                </div>
+
+
+                <div class="form-footer">
+                    <span class="muted tiny">
+                        No email is sent by this application.
+                    </span>
+
+                    <button class="primary" type="submit">
+                        Save draft
+                    </button>
+                </div>
+
+            </form>
+
+
+            <div id="drafts-list" class="draft-list"></div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            RecruiterConnect
+            <span>·</span>
+            Local development project
+            <span>·</span>
+            Review all contact data and drafts before use.
+        </footer>
+
+    </main>
+
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" role="status"></div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
